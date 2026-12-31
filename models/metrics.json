@@ -1,0 +1,47 @@
+{
+    "dataset": "IMDb Movie Reviews",
+    "model": "TF-IDF + Logistic Regression",
+    "train_samples": 25000,
+    "test_samples": 25000,
+    "accuracy": 0.90112,
+    "precision": 0.8978733534359625,
+    "recall": 0.9052,
+    "f1_score": 0.9015217910923432,
+    "classification_report": {
+        "negative": {
+            "precision": 0.9044200677528633,
+            "recall": 0.89704,
+            "f1-score": 0.9007149168607921,
+            "support": 12500.0
+        },
+        "positive": {
+            "precision": 0.8978733534359625,
+            "recall": 0.9052,
+            "f1-score": 0.9015217910923432,
+            "support": 12500.0
+        },
+        "accuracy": 0.90112,
+        "macro avg": {
+            "precision": 0.9011467105944129,
+            "recall": 0.9011199999999999,
+            "f1-score": 0.9011183539765677,
+            "support": 25000.0
+        },
+        "weighted avg": {
+            "precision": 0.9011467105944129,
+            "recall": 0.90112,
+            "f1-score": 0.9011183539765677,
+            "support": 25000.0
+        }
+    },
+    "confusion_matrix": [
+        [
+            11213,
+            1287
+        ],
+        [
+            1185,
+            11315
+        ]
+    ]
+}

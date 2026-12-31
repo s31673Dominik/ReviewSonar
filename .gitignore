@@ -1,0 +1,24 @@
+﻿# Srodowisko Pythona
+.venv/
+venv/
+
+# Ustawienia IDE
+.idea/
+
+# Pliki tymczasowe Pythona i testow
+__pycache__/
+.pytest_cache/
+.pytest-temp/
+*.py[cod]
+
+# Ustawienia lokalne i dane poufne
+.env
+.streamlit/secrets.toml
+
+# Dane zrodlowe mozna odtworzyc podczas treningu
+data/*
+!data/.gitkeep
+
+# Pliki systemowe
+.DS_Store
+Thumbs.db
