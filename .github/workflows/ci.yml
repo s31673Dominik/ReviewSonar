@@ -38,6 +38,7 @@ jobs:
     permissions:
       contents: read
       packages: write
+      id-token: write
 
     steps:
       - name: Pobranie kodu
@@ -61,3 +62,17 @@ jobs:
           tags: |
             ghcr.io/s31673dominik/reviewsonar:latest
             ghcr.io/s31673dominik/reviewsonar:${{ github.sha }}
+
+      - name: Logowanie do Azure przez OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Wdrozenie aplikacji do Azure
+        run: |
+          az containerapp update \
+            --name ca-reviewsonar \
+            --resource-group rg-reviewsonar \
+            --image ghcr.io/s31673dominik/reviewsonar:${{ github.sha }}
